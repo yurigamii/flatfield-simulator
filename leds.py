@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-leds.py — Fase 3: transforma FORMA (curva normalizada) + TAMANHO (Phi do datasheet)
-em ESPECTRO ABSOLUTO, e combina os LEDs.
+Transforma FORMA (curva normalizada) + TAMANHO (Phi do datasheet) em ESPECTRO ABSOLUTO, e combina os LEDs.
 
 Uso tipico:
     from leds import Banco
@@ -59,7 +58,7 @@ class LED:
         self.Se = self.k * self.shape                       # W/nm
         self.Sn = self.Se * (GRADE * 1e-9) / (H_PLANCK * C_LUZ)   # fotons/s/nm
 
-    # --- grandezas derivadas, para checagem de sanidade ---
+    # --- grandezas derivadas---
     @property
     def phi_e_W(self):   return float(np.trapezoid(self.Se, GRADE))
     @property
@@ -110,7 +109,7 @@ class Banco:
             Sn += D * self.leds[i].Sn
         return GRADE, Se, Sn
 
-    # ---------- CHECAGEM 1: a FORMA ----------
+    # ---------- CHECK 1: FORMA ----------
     def check_forma(self, L):
         """Compara pico e FWHM da curva extraida com os valores TABELADOS
         no datasheet (colunas lambda_pico_nm / fwhm_nm do leds.csv).
@@ -130,7 +129,7 @@ class Banco:
             return "sem ref no csv -> validar por cromaticidade"
         return " ".join(msg)
 
-    # ---------- CHECAGEM 2: o TAMANHO (eficiencia de parede) ----------
+    # ---------- CHECK 2: TAMANHO----------
     def check_tamanho(self, L):
         """Phi_e nao pode passar da potencia ELETRICA de entrada. Unico teste
         real do Phi -- e por isso o leds.csv precisa de V_F_ref_V e I_F_ref_mA."""

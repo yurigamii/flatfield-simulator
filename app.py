@@ -4,7 +4,6 @@ app.py — SkyLED: sintetizador de espectro do flat-field
 
 Rodar:  streamlit run app.py
 
-O tema (off-white, texto preto) vem de .streamlit/config.toml — nada de CSS injetado.
 """
 import numpy as np
 import pandas as pd
@@ -18,9 +17,7 @@ from resposta import Resposta
 
 st.set_page_config(page_title="SkyLED — sintetizador de espectro", layout="wide")
 
-# ======================================================================
-# PALETA — tudo o que e cor esta aqui.
-# ======================================================================
+# PALETA 
 PAPEL   = "#F4F1EA"   # fundo da figura (igual ao da pagina)
 PLOTBG  = "#FBFAF7"   # area de plotagem, um tom mais claro que o papel
 TXT     = "#1A1A1A"   # TODO o texto dos graficos
@@ -29,9 +26,6 @@ EIXO    = "#8A8272"
 SOMA    = "#000000"   # a curva resultante
 BARRA   = "#2F6690"
 
-# 30 cores FORTES para os LEDs.
-# Geradas por selecao gulosa "ponto mais distante" em CIELAB, partindo de um pool
-# apenas com cores de saturacao alta -> nenhuma cor pastel, dE minimo = 23.
 PALETA = [
     "#0000F2", "#00F200", "#F20000", "#24BFF2", "#F224AE",
     "#F2CA00", "#179958", "#173799", "#995817", "#991742",
@@ -71,9 +65,7 @@ def estilizar(fig, xt="λ [nm]", yt="", altura=520, xrange=(250, 1150), legenda=
     return fig
 
 
-# ======================================================================
 # DADOS
-# ======================================================================
 CSV = st.sidebar.text_input("leds.csv", "leds.csv")
 DIR = st.sidebar.text_input("pasta das curvas", "curvas/")
 RSP = st.sidebar.text_input("pasta da resposta (CCD/filtros)", "resposta/")
@@ -90,9 +82,7 @@ if b.erros:
 
 ids = sorted(b.leds, key=lambda i: b.leds[i].lam_pico)   # ordena por comprimento de onda
 
-# ======================================================================
 # BARRA LATERAL
-# ======================================================================
 st.sidebar.markdown("### Atalhos")
 c1, c2 = st.sidebar.columns(2)
 if c1.button("Tudo 0%", use_container_width=True):
@@ -157,9 +147,8 @@ with t2:
     if not resp.ok:
         st.warning("Coloque `ccd_qe.csv` e `filtro_*.csv` na pasta da resposta.")
     else:
-        st.info("⚠️ As curvas que acompanham o pacote são **aproximações** do sistema "
-                "SDSS e uma QE típica de CCD de silício. **Substitua pelas curvas reais "
-                "do seu instrumento no LNA** — é só trocar os CSVs em `resposta/`.")
+        st.info("As curvas que acompanham o pacote são **aproximações** do sistema "
+                "SDSS e uma QE típica de CCD de silício.")
 
         f0 = go.Figure()
         f0.add_trace(go.Scatter(x=GRADE, y=resp.qe, name="QE do CCD",
@@ -194,10 +183,8 @@ with t2:
                                   xrange=(-0.5, len(e) - 0.5), legenda=False),
                         use_container_width=True)
 
-# ======================================================================
 # OTIMIZADOR
-# ======================================================================
-with st.expander("🎯 Otimizador — achar os duty cycles para um alvo"):
+with st.expander("Otimizador — achar os duty cycles para um alvo"):
     st.caption("Mínimos quadrados com 0 ≤ Dᵢ ≤ 1:   Σ Dᵢ·Sᵢ(λ) ≈ alvo(λ)")
 
     modo = st.radio("O que otimizar",

@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""resposta.py — carrega QE do CCD e filtros, e calcula os eletrons por banda."""
+"""Carrega QE do CCD e filtros, e calcula os eletrons por banda."""
 import os, glob
 import numpy as np
 from carregar import ler_curva

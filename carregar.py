@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Leitor robusto de curvas: aceita virgula OU ponto-e-virgula, decimal , ou .,
-com ou sem cabecalho (o WebPlotDigitizer exporta em formatos diferentes)."""
+"""LEITOR DE CURVAS"""
 import numpy as np, re
 
 def ler_curva(path):

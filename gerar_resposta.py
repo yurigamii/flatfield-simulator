@@ -2,14 +2,6 @@
 """
 gerar_resposta.py — gera curvas APROXIMADAS de filtros SDSS ugriz e de QE de CCD.
 
-!!! ATENCAO !!!
-Estas curvas sao APROXIMACOES PARAMETRICAS, geradas a partir dos lambda_central e
-FWHM publicados do sistema SDSS. NAO SAO as curvas medidas do seu instrumento.
-Servem para o software funcionar de imediato e para voce ver o conceito.
-
-SUBSTITUA pelos arquivos reais do seu telescopio/CCD no LNA assim que os tiver:
-basta jogar CSVs (wavelength_nm,throughput) na pasta resposta/ com os nomes
-filtro_u.csv, filtro_g.csv, ... e ccd_qe.csv.
 """
 import numpy as np, os
 
