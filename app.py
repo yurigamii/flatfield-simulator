@@ -42,7 +42,7 @@ def cor_lambda(l):
     return px.colors.sample_colorscale("Turbo", t)[0]
 
 
-def estilizar(fig, xt="λ [nm]", yt="", altura=520, xrange=(250, 1150), legenda=True):
+def estilizar(fig, xt="Wavelength (nm)", yt="", altura=520, xrange=(350, 930), legenda=True):
     """Aplica o tema a uma figura. Uma funcao so, sem duplicar argumentos."""
     fig.update_layout(
         template="plotly_white",
@@ -119,13 +119,13 @@ lam, Se, Sn = b.combinar(duty)
 # ======================================================================
 # ABAS
 # ======================================================================
-t1, t2 = st.tabs(["Espectro emitido", "No detector (CCD + filtros)"])
+t1, t2 = st.tabs(["Emitted spectrum", "At detector (CCD + filters)"])
 
 with t1:
-    unid = st.radio("Unidade", ["Fótons (fótons/s/nm)", "Energia (mW/nm)"],
+    unid = st.radio("Unit", ["Photons (photons s⁻¹ nm⁻¹)", "Energy (mW nm⁻¹)"],
                     horizontal=True)
-    foton = unid.startswith("Fótons")
-    rot = "fótons/s/nm" if foton else "mW/nm"
+    foton = unid.startswith("Photons")
+    rot = "photons s⁻¹ nm⁻¹" if foton else "mW nm⁻¹"
 
     fig = go.Figure()
     for i in ids:
@@ -134,7 +134,7 @@ with t1:
             y = duty[i] * (L.Sn if foton else L.Se * 1e3)
             fig.add_trace(go.Scatter(x=lam, y=y, name=f"{i} · {L.lam_pico:.0f} nm",
                                      line=dict(width=2.3, color=CORES[i]), opacity=1.0))
-    fig.add_trace(go.Scatter(x=lam, y=(Sn if foton else Se * 1e3), name="SOMA",
+    fig.add_trace(go.Scatter(x=lam, y=(Sn if foton else Se * 1e3), name="SUM",
                              line=dict(width=3.6, color=SOMA)))
     st.plotly_chart(estilizar(fig, yt=rot), use_container_width=True)
 
@@ -151,25 +151,25 @@ with t2:
                 "SDSS e uma QE típica de CCD de silício.")
 
         f0 = go.Figure()
-        f0.add_trace(go.Scatter(x=GRADE, y=resp.qe, name="QE do CCD",
+        f0.add_trace(go.Scatter(x=GRADE, y=resp.qe, name="CCD QE",
                                 line=dict(width=2.6, color=SOMA, dash="dash")))
         for k, bn in enumerate(sorted(resp.filtros)):
-            f0.add_trace(go.Scatter(x=GRADE, y=resp.filtros[bn], name=f"filtro {bn}",
+            f0.add_trace(go.Scatter(x=GRADE, y=resp.filtros[bn], name=f"filter {bn}",
                                     fill="tozeroy", opacity=.40,
                                     line=dict(width=1.5, color=PALETA[k * 3])))
-        st.plotly_chart(estilizar(f0, yt="transmissão / QE", altura=310),
+        st.plotly_chart(estilizar(f0, yt="Transmission / QE", altura=310),
                         use_container_width=True)
 
         f1 = go.Figure()
-        f1.add_trace(go.Scatter(x=lam, y=Sn, name="emitido",
+        f1.add_trace(go.Scatter(x=lam, y=Sn, name="emitted",
                                 line=dict(width=1.4, color=EIXO, dash="dot")))
         for k, bn in enumerate(sorted(resp.filtros)):
-            f1.add_trace(go.Scatter(x=lam, y=resp.detectado(Sn, bn), name=f"banda {bn}",
+            f1.add_trace(go.Scatter(x=lam, y=resp.detectado(Sn, bn), name=f"band {bn}",
                                     fill="tozeroy", opacity=.50,
                                     line=dict(width=1.4, color=PALETA[k * 3])))
-        f1.add_trace(go.Scatter(x=lam, y=resp.detectado(Sn), name="detectado (× QE)",
+        f1.add_trace(go.Scatter(x=lam, y=resp.detectado(Sn), name="detected (× QE)",
                                 line=dict(width=3.2, color=SOMA)))
-        st.plotly_chart(estilizar(f1, yt="e⁻/s/nm", altura=460), use_container_width=True)
+        st.plotly_chart(estilizar(f1, yt="e⁻ s⁻¹ nm⁻¹", altura=460), use_container_width=True)
 
         e = resp.eletrons(Sn)
         tot = sum(e.values()) or 1.0
@@ -179,7 +179,7 @@ with t2:
 
         f2 = go.Figure(go.Bar(x=sorted(e), y=[e[k] for k in sorted(e)],
                               marker_color=BARRA))
-        st.plotly_chart(estilizar(f2, xt="banda", yt="e⁻/s", altura=270,
+        st.plotly_chart(estilizar(f2, xt="Band", yt="e⁻/s", altura=270,
                                   xrange=(-0.5, len(e) - 0.5), legenda=False),
                         use_container_width=True)
 
